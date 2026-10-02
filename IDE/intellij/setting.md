@@ -37,3 +37,9 @@
 git config --local user.name "hana2set"
 git config --local user.email "devkim4251@gmail.com"
 ```
+
+### git update 기본값을 rebase로 설정
+
+<img width="982" height="727" alt="Image" src="https://github.com/user-attachments/assets/ac801bb1-64db-472c-99e8-dc83e8c91b99" />
+
+- update method 확인

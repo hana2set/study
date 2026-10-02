@@ -12,6 +12,12 @@ FROM  your_table AS OF TIMESTAMP TO_TIMESTAMP('2025-11-17 16:00:00', 'YYYY-MM-DD
 SELECT *
 FROM  your_table AS OF TIMESTAMP (SYSTIMESTAMP - INTERVAL '1' HOUR);
 ```
+- 과거 데이터와 비교
+```
+SELECT * FROM your_table -- 현재 데이터
+MINUS
+SELECT * FROM your_table AS OF TIMESTAMP (SYSTIMESTAMP - INTERVAL '1' HOUR); -- 1시간 전 데이터
+```
 
 - 과거 데이터로 변경
 ```sql

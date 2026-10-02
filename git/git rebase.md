@@ -19,6 +19,34 @@ git rebase main
 - 손실되는 커밋이 있을 수 있음. **강제푸쉬 하지 않으면 복원 가능**함
 - **공개 저장소에 rebase하지 말 것**
 
+
+
+## rebase 에러 대처
+
+1. `git reflog` 확인 후 강제 리셋
+
+    <img width="454" height="102" alt="Image" src="https://github.com/user-attachments/assets/0b288308-5c43-4e99-b169-be4b3835f7a8" />
+
+    ```bash
+    git reflog #해드 위치 확인
+    git reset --hard <커밋해시>   # 해당 해시로 이동
+    git reset --hard "HEAD@{2}"  # 해당 해드로 이동   
+    ```
+
+2. `git rebase --abort`
+3. tag 남겨서 리셋
+   
+    ```bash
+    git tag backup-rebase  # 임시 태그
+    git rebase dev        # 리베이스 진행
+    ...
+    git reset --hard backup-rebase # 태그 위치로 원상복구
+    git tag -d backup-rebase       # 임시 태그 삭제
+    ```
+
+>[!note]
+> branch 미리 만들어 대응 방법도 있으나, 무겁고 해당 방법들로도 충분히 복구가 가능함으로 굳이 사용 비권장
+
 ---
 
 출처: https://www.atlassian.com/ko/git/tutorials/rewriting-history/git-rebase
